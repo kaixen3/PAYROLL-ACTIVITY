@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Information Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Student Information Form</h2>
+
+  <div class="form-container">
+    <label>Enter ID Number:</label>
+    <input type="text" id="id">
+
+    <label>Enter Last Name:</label>
+    <input type="text" id="lastname">
+
+    <label>Enter First Name:</label>
+    <input type="text" id="firstname">
+
+    <label>Enter Middle Name:</label>
+    <input type="text" id="middlename">
+
+    <label>Enter Course Name:</label>
+    <input type="text" id="course">
+
+    <label>Enter Section Name:</label>
+    <input type="text" id="section">
+
+    <input type="button" value="Submit" onclick="add_data()">
+  </div>
+
+  <table id="table">  
+    <tr>
+      <th>ID number</th>
+      <th>Last name</th>
+      <th>First name</th>
+      <th>Middle name</th>
+      <th>Course</th>
+      <th>Section</th>
+    </tr>
+  </table>
+
+  <script>
+    function add_data() {
+      var id = document.getElementById('id').value;
+      var lastName = document.getElementById('lastname').value;
+      var firstName = document.getElementById('firstname').value;
+      var middleName = document.getElementById('middlename').value;
+      var course = document.getElementById('course').value;
+      var section = document.getElementById('section').value;
+
+    
+      var table = document.getElementById("table");
+      var newRow = table.insertRow(-1);
+
+      newRow.insertCell(0).innerHTML = id;
+      newRow.insertCell(1).innerHTML = lastName;
+      newRow.insertCell(2).innerHTML = firstName;
+      newRow.insertCell(3).innerHTML = middleName;
+      newRow.insertCell(4).innerHTML = course;
+      newRow.insertCell(5).innerHTML = section;
+
+      
+      document.getElementById('id').value = "";
+      document.getElementById('lastname').value = "";
+      document.getElementById('firstname').value = "";
+      document.getElementById('middlename').value = "";
+      document.getElementById('course').value = "";
+      document.getElementById('section').value = "";
+    }
+  </script>
+</body>
+</html>
